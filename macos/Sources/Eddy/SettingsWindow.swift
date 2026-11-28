@@ -142,7 +142,14 @@ struct SettingsView: View {
         .formStyle(.grouped)
         .frame(width: 520)
         .fixedSize(horizontal: false, vertical: true)
-        .onAppear { Notifier.requestAuthorization() }
+        .onAppear {
+            Notifier.requestAuthorization()
+            model.refreshAccessibilityStatus()
+        }
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
+            model.refreshAccessibilityStatus()
+            model.refreshDefaultHandlerStatus()
+        }
     }
 
     private func makeDefault() {

@@ -20,11 +20,13 @@ final class AppModel: ObservableObject {
     @Published var autoPlay: Bool {
         didSet {
             defaults.set(autoPlay, forKey: Keys.autoPlay)
-            if autoPlay && !AX.isTrusted { AX.requestTrust() }
+            refreshAccessibilityStatus()
+            if autoPlay && !isAccessibilityTrusted { AX.requestTrust() }
         }
     }
     @Published private(set) var recents: [RecentConversion]
     @Published private(set) var isDefaultHandler = false
+    @Published private(set) var isAccessibilityTrusted = AX.isTrusted
 
     private let defaults = UserDefaults.standard
     private var cachedResolver: Resolver?
@@ -100,7 +102,7 @@ final class AppModel: ObservableObject {
     }
 
     /// Autoplay is on but macOS hasn't granted the permission (yet).
-    var autoPlayNeedsPermission: Bool { autoPlay && !AX.isTrusted }
+    var autoPlayNeedsPermission: Bool { autoPlay && !isAccessibilityTrusted }
 
     var statusLine: String {
         guard let service else { return "Not set up" }
@@ -110,6 +112,10 @@ final class AppModel: ObservableObject {
 
     func refreshDefaultHandlerStatus() {
         isDefaultHandler = Browsers.isEddyDefault()
+    }
+
+    func refreshAccessibilityStatus() {
+        isAccessibilityTrusted = AX.isTrusted
     }
 
     // MARK: - Routing
@@ -264,6 +270,7 @@ final class AppModel: ObservableObject {
 
     func menuDidOpen() {
         menuOpened = Date()
+        refreshAccessibilityStatus()
     }
 
     /// The "Copy Link for Current Song" submenu expanded: look up the default link now,

@@ -20,12 +20,11 @@ First public test release. (A `0.1.0-alpha` was planned but never released; ever
 
 - No server, no account of its own, no analytics; nothing is sent to the developer. What goes where: [README → Privacy](README.md#privacy).
 - From the TIDAL profile only your country is kept, never your username, email or name.
-- Hardened runtime on every build, secrets only in the Keychain (this Mac only), HTTPS only, debug commands only with a secret token, forged TIDAL login redirects ignored, only the link types eddy is registered for are accepted, and values from APIs are checked before they go into links (ticket 0010).
+- Signed with Developer ID and notarized by Apple, with hardened runtime on every build, secrets only in the Keychain (this Mac only), HTTPS only, debug commands only with a secret token, forged TIDAL login redirects ignored, only the link types eddy is registered for are accepted, and values from APIs are checked before they go into links (ticket 0010).
 - TIDAL branding as TIDAL's guidelines ask: TIDAL's logo linking to tidal.com in Settings → Accounts, "TIDAL" in capitals.
 
 ### Known limitations
 
-- **Not notarized by Apple.** The first launch needs System Settings → Privacy & Security → **Open Anyway**.
 - **TIDAL is in development mode:** one shared usage limit for all users, so busy moments can fall back to TIDAL search ("TIDAL is rate limiting requests"). TIDAL may not yet let every account sign in with Connect TIDAL; without it, TIDAL opens a search instead of the exact song.
 - Apple Music autoplay and Apple Music in general are less tested than TIDAL.
 - Spotify links clicked *inside* your browser stay in the browser; eddy only sees links from other apps (ticket 0007).
